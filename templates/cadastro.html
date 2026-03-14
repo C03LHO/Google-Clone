@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Criar sua Conta do Google</title>
+  <link rel="icon" href="https://www.google.com/favicon.ico" />
+  <script>
+    (function() {
+      var t = localStorage.getItem('theme') || 'light';
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fff;
+      --card-bg: #fff;
+      --text: #202124;
+      --text2: #5f6368;
+      --border: #dadce0;
+      --blue: #1a73e8;
+      --blue-focus: #1a73e8;
+      --blue-hover-bg: #e8f0fe;
+      --hover-bg: #f8f9fa;
+      --input-bg: #fff;
+    }
+    [data-theme="dark"] {
+      --bg: #202124;
+      --card-bg: #303134;
+      --text: #e8eaed;
+      --text2: #9aa0a6;
+      --border: #5f6368;
+      --blue: #8ab4f8;
+      --blue-focus: #8ab4f8;
+      --blue-hover-bg: #1e3a5f;
+      --hover-bg: rgba(255,255,255,0.08);
+      --input-bg: #303134;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Google Sans', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 500px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 48px 40px 36px;
+      background: var(--card-bg);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .logo { text-align: center; margin-bottom: 16px; }
+    .logo-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .g-icon { width: 32px; height: 24px; }
+    .logo-text {
+      font-size: 22px;
+      color: var(--text2);
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+    }
+    h1 { font-size: 24px; font-weight: 400; text-align: center; margin-bottom: 8px; }
+    .subtitle { font-size: 16px; color: var(--text); text-align: center; margin-bottom: 28px; }
+
+    .row { display: flex; gap: 16px; }
+    .row .input-group { flex: 1; }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .input-group input {
+      width: 100%;
+      height: 56px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      font-size: 16px;
+      outline: none;
+      color: var(--text);
+      background: var(--input-bg);
+      transition: border-color 0.2s, background 0.3s;
+    }
+    .input-group input:focus {
+      border-color: var(--blue-focus);
+      border-width: 2px;
+    }
+    .input-group input.erro { border-color: #d93025; }
+    .input-group input.erro:focus { border-color: #d93025; }
+    .input-group label {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: var(--text2);
+      pointer-events: none;
+      transition: all 0.15s ease;
+      background: var(--card-bg);
+      padding: 0 4px;
+    }
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: 0; font-size: 12px; color: var(--blue-focus);
+    }
+    .input-group input.erro + label { color: #d93025; }
+    .input-group input:not(:focus):not(:placeholder-shown) + label { color: var(--text2); }
+
+    .senha-wrapper {
+      position: relative;
+    }
+    .senha-wrapper input {
+      padding-right: 48px;
+    }
+    .toggle-senha {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text2);
+    }
+
+    .erro-msg {
+      color: #d93025;
+      font-size: 12px;
+      margin-top: -14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hint {
+      color: var(--text2);
+      font-size: 12px;
+      margin-top: -14px;
+      margin-bottom: 8px;
+    }
+    .select-group { position: relative; margin-bottom: 20px; }
+    .select-group select {
+      width: 100%; height: 56px; border: 1px solid var(--border);
+      border-radius: 4px; padding: 14px 16px; font-size: 15px; outline: none;
+      color: var(--text); background: var(--input-bg); appearance: none;
+      cursor: pointer; transition: border-color 0.2s, background 0.3s;
+    }
+    .select-group select:focus { border-color: var(--blue-focus); border-width: 2px; }
+    .select-group select.erro { border-color: #d93025; }
+    .select-group label {
+      position: absolute; top: 0; left: 16px;
+      font-size: 12px; color: var(--text2); background: var(--card-bg);
+      padding: 0 4px; transform: translateY(-50%);
+    }
+    .select-group .chevron {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      pointer-events: none; color: var(--text2);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 8px 0 24px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .btn-login {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .btn-login:hover { text-decoration: underline; }
+    .btn-proximo {
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .btn-proximo:hover { background: #1557b0; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+
+    footer {
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-lang { color: var(--text2); font-size: 13px; }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a { color: var(--text2); font-size: 13px; text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    .theme-toggle {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text2);
+      z-index: 1000;
+      transition: background 0.2s, border-color 0.3s;
+    }
+    .theme-toggle:hover { background: var(--hover-bg); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">
+    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+    </svg>
+    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+    </svg>
+  </button>
+
+  <div class="container">
+    <div class="card">
+      <div class="logo">
+        <div class="logo-inner">
+          <svg class="g-icon" viewBox="0 0 32 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29.64 12.2c0-.64-.06-1.25-.16-1.84H15.5v3.49h7.93a6.77 6.77 0 01-2.94 4.44v3.69h4.76c2.79-2.57 4.4-6.35 4.4-10.78z" fill="#4285F4"/>
+            <path d="M15.5 23.5c3.97 0 7.31-1.32 9.75-3.56l-4.76-3.69c-1.32.88-3 1.4-4.99 1.4-3.84 0-7.09-2.59-8.25-6.07H2.35v3.81A14.73 14.73 0 0015.5 23.5z" fill="#34A853"/>
+            <path d="M7.25 11.58A8.87 8.87 0 017.25 9v-3.8H2.35a14.73 14.73 0 000 13.2L7.25 14.6a8.88 8.88 0 010-3.02z" fill="#FBBC05"/>
+            <path d="M15.5 4.91a7.96 7.96 0 015.63 2.2l4.22-4.22A14.16 14.16 0 0015.5.5 14.73 14.73 0 002.35 8.8l4.9 3.8C8.41 7.5 11.66 4.91 15.5 4.91z" fill="#EA4335"/>
+          </svg>
+          <span class="logo-text">Google</span>
+        </div>
+      </div>
+
+      <h1>Criar sua Conta do Google</h1>
+      <p class="subtitle">Digite suas informações pessoais</p>
+
+      <form method="POST" action="/cadastro" novalidate>
+
+        <!-- Nome e Sobrenome -->
+        <div class="row">
+          <div class="input-group">
+            <input
+              type="text" name="nome" id="nome" placeholder=" "
+              autocomplete="given-name" autofocus
+              class="{{ 'erro' if erros.get('nome') else '' }}"
+              value="{{ form.get('nome', '') }}"
+            />
+            <label for="nome">Nome</label>
+          </div>
+          <div class="input-group">
+            <input
+              type="text" name="sobrenome" id="sobrenome" placeholder=" "
+              autocomplete="family-name"
+              class="{{ 'erro' if erros.get('sobrenome') else '' }}"
+              value="{{ form.get('sobrenome', '') }}"
+            />
+            <label for="sobrenome">Sobrenome</label>
+          </div>
+        </div>
+
+        {% if erros.get('nome') %}
+        <div class="erro-msg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#d93025"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          {{ erros.get('nome') }}
+        </div>
+        {% elif erros.get('sobrenome') %}
+        <div class="erro-msg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#d93025"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          {{ erros.get('sobrenome') }}
+        </div>
+        {% endif %}
+
+        <!-- E-mail -->
+        <div class="input-group">
+          <input
+            type="email" name="email" id="email" placeholder=" "
+            autocomplete="email"
+            class="{{ 'erro' if erros.get('email') else '' }}"
+            value="{{ form.get('email', '') }}"
+          />
+          <label for="email">Endereço de e-mail</label>
+        </div>
+        {% if erros.get('email') %}
+        <div class="erro-msg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#d93025"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          {{ erros.get('email') }}
+        </div>
+        {% endif %}
+
+        <hr class="divider"/>
+
+        <!-- Senha -->
+        <div class="input-group senha-wrapper">
+          <input
+            type="password" name="senha" id="senha" placeholder=" "
+            autocomplete="new-password"
+            class="{{ 'erro' if erros.get('senha') else '' }}"
+          />
+          <label for="senha">Senha</label>
+          <button type="button" class="toggle-senha" onclick="toggleSenha('senha', 'icone1')">
+            <svg id="icone1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        {% if erros.get('senha') %}
+        <div class="erro-msg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#d93025"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          {{ erros.get('senha') }}
+        </div>
+        {% else %}
+        <p class="hint">Use 8 ou mais caracteres com letras, números e símbolos</p>
+        {% endif %}
+
+        <!-- Confirmar senha -->
+        <div class="input-group senha-wrapper">
+          <input
+            type="password" name="confirmar_senha" id="confirmar_senha" placeholder=" "
+            autocomplete="new-password"
+            class="{{ 'erro' if erros.get('confirmar_senha') else '' }}"
+          />
+          <label for="confirmar_senha">Confirme a senha</label>
+          <button type="button" class="toggle-senha" onclick="toggleSenha('confirmar_senha', 'icone2')">
+            <svg id="icone2" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        {% if erros.get('confirmar_senha') %}
+        <div class="erro-msg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#d93025"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          {{ erros.get('confirmar_senha') }}
+        </div>
+        {% endif %}
+
+        <hr class="divider"/>
+
+        <!-- Pergunta de segurança -->
+        <div class="select-group">
+          <select name="pergunta_seguranca" id="pergunta_seguranca"
+            class="{{ 'erro' if erros.get('pergunta_seguranca') else '' }}">
+            <option value="" disabled selected></option>
+            {% for p in perguntas %}
+            <option value="{{ p }}" {{ 'selected' if form.get('pergunta_seguranca') == p else '' }}>{{ p }}</option>
+            {% endfor %}
+          </select>
+          <label for="pergunta_seguranca">Pergunta de segurança</label>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </div>
+        {% if erros.get('pergunta_seguranca') %}
+        <div class="erro-msg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#d93025"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          {{ erros.get('pergunta_seguranca') }}
+        </div>
+        {% endif %}
+
+        <div class="input-group">
+          <input type="text" name="resposta_seguranca" id="resposta_seguranca" placeholder=" "
+            autocomplete="off"
+            class="{{ 'erro' if erros.get('resposta_seguranca') else '' }}"
+            value="{{ form.get('resposta_seguranca', '') }}" />
+          <label for="resposta_seguranca">Sua resposta</label>
+        </div>
+        {% if erros.get('resposta_seguranca') %}
+        <div class="erro-msg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#d93025"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          {{ erros.get('resposta_seguranca') }}
+        </div>
+        {% endif %}
+
+        <div class="actions">
+          <a href="/login" class="btn-login">Fazer login</a>
+          <button type="submit" class="btn-proximo">Próxima</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-lang">Português (Brasil)</span>
+    <div class="footer-links">
+      <a href="#">Ajuda</a>
+      <a href="#">Privacidade</a>
+      <a href="#">Termos</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      var h = document.documentElement;
+      var t = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      h.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+    }
+
+    function toggleSenha(inputId, iconeId) {
+      const input = document.getElementById(inputId);
+      const icone = document.getElementById(iconeId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icone.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" stroke="currentColor" stroke-width="2" fill="none"/><line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2"/>';
+      } else {
+        input.type = 'password';
+        icone.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+      }
+    }
+  </script>
+</body>
+</html>

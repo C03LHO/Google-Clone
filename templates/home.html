@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Google</title>
+  <link rel="icon" href="https://www.google.com/favicon.ico" />
+  <script>
+    (function() {
+      var t = localStorage.getItem('theme') || 'light';
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fff;
+      --text: #202124;
+      --text2: #5f6368;
+      --text3: #70757a;
+      --border: #e0e0e0;
+      --search-border: #dfe1e5;
+      --hover-bg: #f1f3f4;
+      --card-bg: #fff;
+      --dropdown-bg: #fff;
+      --footer-bg: #f2f2f2;
+      --search-btn-bg: #f8f9fa;
+      --welcome-bg: #e8f0fe;
+      --welcome-border: #c5d7f5;
+      --welcome-title: #1a73e8;
+    }
+    [data-theme="dark"] {
+      --bg: #202124;
+      --text: #e8eaed;
+      --text2: #9aa0a6;
+      --text3: #9aa0a6;
+      --border: #3c4043;
+      --search-border: #5f6368;
+      --hover-bg: #3c4043;
+      --card-bg: #303134;
+      --dropdown-bg: #303134;
+      --footer-bg: #171717;
+      --search-btn-bg: #303134;
+      --welcome-bg: #1e3a5f;
+      --welcome-border: #2d5491;
+      --welcome-title: #8ab4f8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 14px 24px;
+      gap: 8px;
+    }
+    header a {
+      color: var(--text);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    header a:hover { text-decoration: underline; }
+    .header-links { display: flex; gap: 16px; align-items: center; margin-right: auto; }
+
+    .theme-toggle-header {
+      background: none;
+      border: 1px solid var(--search-border);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text2);
+      transition: background 0.2s, border-color 0.3s;
+    }
+    .theme-toggle-header:hover { background: var(--hover-bg); }
+    .theme-toggle-header .icon-sun { display: none; }
+    .theme-toggle-header .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle-header .icon-sun { display: block; }
+    [data-theme="dark"] .theme-toggle-header .icon-moon { display: none; }
+
+    .grid-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text2);
+    }
+    .grid-icon:hover { background: var(--hover-bg); }
+
+    .user-menu {
+      position: relative;
+    }
+    .avatar-btn {
+      width: 32px; height: 32px;
+      background: #1a73e8;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0; top: 44px;
+      background: var(--dropdown-bg);
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.3);
+      min-width: 220px;
+      z-index: 100;
+      padding: 8px 0;
+      transition: background 0.3s;
+    }
+    .dropdown.open { display: block; }
+    .dropdown-header {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .dropdown-avatar {
+      width: 56px; height: 56px;
+      background: #1a73e8;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 24px; font-weight: 500;
+    }
+    .dropdown-name { font-size: 16px; font-weight: 400; color: var(--text); }
+    .dropdown-email { font-size: 13px; color: var(--text2); }
+    .dropdown-item {
+      display: block;
+      padding: 10px 16px;
+      font-size: 14px;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+    .dropdown-item:hover { background: var(--hover-bg); }
+    .dropdown-divider { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+
+    /* Body principal */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 80px;
+    }
+
+    .google-logo {
+      margin-bottom: 28px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 584px;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--search-border);
+      border-radius: 24px;
+      padding: 10px 20px;
+      gap: 12px;
+      box-shadow: 0 1px 6px rgba(32,33,36,.28);
+      margin-bottom: 28px;
+      background: var(--bg);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .search-box:hover { box-shadow: 0 1px 8px rgba(32,33,36,.4); }
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      color: var(--text);
+      background: transparent;
+    }
+    .search-btn {
+      background: var(--search-btn-bg);
+      border: 1px solid var(--search-btn-bg);
+      border-radius: 4px;
+      padding: 9px 16px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .search-btn:hover {
+      box-shadow: 0 1px 1px rgba(0,0,0,.1);
+      border-color: var(--search-border);
+    }
+    .search-btns { display: flex; gap: 12px; }
+
+    .boas-vindas {
+      background: var(--welcome-bg);
+      border: 1px solid var(--welcome-border);
+      border-radius: 8px;
+      padding: 16px 24px;
+      text-align: center;
+      margin-top: 20px;
+      max-width: 480px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .boas-vindas h2 { font-size: 18px; color: var(--welcome-title); margin-bottom: 4px; }
+    .boas-vindas p { font-size: 14px; color: var(--text2); }
+
+    /* Footer */
+    footer {
+      background: var(--footer-bg);
+      padding: 15px 30px;
+      border-top: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text3);
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      gap: 8px;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--text3); text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-links">
+      <a href="#">Gmail</a>
+      <a href="#">Imagens</a>
+    </div>
+
+    <button class="theme-toggle-header" onclick="toggleTheme()" title="Alternar tema">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+      </svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+      </svg>
+    </button>
+
+    <div class="grid-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM6 14c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM6 20c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+      </svg>
+    </div>
+
+    <div class="user-menu">
+      <button class="avatar-btn" onclick="toggleDropdown()">{{ nome[0]|upper }}</button>
+      <div class="dropdown" id="dropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-avatar">{{ nome[0]|upper }}</div>
+          <div class="dropdown-name">{{ nome }}</div>
+          <div class="dropdown-email">{{ email }}</div>
+        </div>
+        <a href="#" class="dropdown-item">Gerenciar sua Conta do Google</a>
+        <hr class="dropdown-divider"/>
+        <a href="/logout" class="dropdown-item">Sair</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="google-logo">
+      <svg viewBox="0 0 272 92" width="272" height="92" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+        <path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+        <path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z"/>
+        <path fill="#34A853" d="M225 3v65h-9.5V3h9.5z"/>
+        <path fill="#EA4335" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.70-8.23-4.70-4.95 0-11.84 4.37-11.59 12.93z"/>
+        <path fill="#4285F4" d="M35.29 41.41V32h31.35c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 35.29.36 16.69 16.32 1.23 34.94 1.23c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.13.25z"/>
+      </svg>
+    </div>
+
+    <div class="search-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#9aa0a6">
+        <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </svg>
+      <input class="search-input" type="text" placeholder="Pesquisar no Google ou digitar URL" />
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#4285f4">
+        <path d="M12 15c1.66 0 2.99-1.34 2.99-3L15 6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 15 6.7 12H5c0 3.42 2.72 6.23 6 6.72V22h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+      </svg>
+    </div>
+
+    <div class="search-btns">
+      <button class="search-btn">Pesquisa Google</button>
+      <button class="search-btn">Estou com sorte</button>
+    </div>
+
+    <div class="boas-vindas">
+      <h2>Bem-vindo(a), {{ nome }}!</h2>
+      <p>Você está logado com: <strong>{{ email }}</strong></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <span>Brasil</span>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="#">Publicidade</a>
+        <a href="#">Negócios</a>
+        <a href="#">Como funciona a Pesquisa</a>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacidade</a>
+        <a href="#">Termos</a>
+        <a href="#">Configurações</a>
+        <a href="/logout" style="color: #d93025;">Sair da conta</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      var h = document.documentElement;
+      var t = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      h.setAttribute('data-theme', t);
+      localStorage.setItem('theme', t);
+    }
+
+    function toggleDropdown() {
+      document.getElementById('dropdown').classList.toggle('open');
+    }
+    document.addEventListener('click', function(e) {
+      const menu = document.querySelector('.user-menu');
+      if (!menu.contains(e.target)) {
+        document.getElementById('dropdown').classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
