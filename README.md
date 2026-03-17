@@ -25,10 +25,6 @@ google_clone/
 
 ### 1. Abra o terminal na pasta do projeto
 
-```bash
-cd c:\Users\aurel\Desktop\AntonioFudesa\google_clone
-```
-
 ### 2. Crie um ambiente virtual
 
 ```bash
